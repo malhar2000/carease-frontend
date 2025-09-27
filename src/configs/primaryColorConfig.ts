@@ -1,17 +1,17 @@
 export type PrimaryColorConfig = {
-  name?: string
-  light?: string
-  main: string
-  dark?: string
-}
+  name?: string;
+  light?: string;
+  main: string;
+  dark?: string;
+};
 
 // Primary color config object
 const primaryColorConfig: PrimaryColorConfig[] = [
   {
     name: 'primary-1',
-    light: '#8F85F3',
-    main: '#7367F0',
-    dark: '#675DD8'
+    light: '#3b5998',
+    main: '#1f40af',
+    dark: '#1f40af'
   },
   {
     name: 'primary-2',
@@ -37,6 +37,6 @@ const primaryColorConfig: PrimaryColorConfig[] = [
     main: '#2092EC',
     dark: '#176BAC'
   }
-]
+];
 
-export default primaryColorConfig
+export default primaryColorConfig;

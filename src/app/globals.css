@@ -131,3 +131,20 @@ code {
   background-color: rgb(var(--mui-palette-info-mainChannel) / 0.08);
   border: 0;
 }
+.MuiInputBase-input {
+  /* Autofill styles for Chrome, Safari, Edge */
+  &:-webkit-autofill {
+    -webkit-box-shadow: none !important;
+    -webkit-text-fill-color: inherit !important;
+    transition: background-color 5000s ease-in-out 0s;
+    background-color: transparent !important;
+  }
+  /* Autofill styles for Firefox */
+  &:-moz-autofill {
+    box-shadow: none !important;
+    -moz-text-fill-color: inherit !important;
+    transition: background-color 5000s ease-in-out 0s;
+    background-color: transparent !important;
+  }
+}
+

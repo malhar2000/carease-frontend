@@ -1,8 +1,8 @@
 // MUI Imports
-import type { Theme } from '@mui/material/styles'
+import type { Theme } from '@mui/material/styles';
 
 // Config Imports
-import themeConfig from '@configs/themeConfig'
+import themeConfig from '@configs/themeConfig';
 
 const iconStyles = (size?: string) => ({
   '& > *:nth-of-type(1)': {
@@ -20,7 +20,7 @@ const iconStyles = (size?: string) => ({
               })
         })
   }
-})
+});
 
 const button: Theme['components'] = {
   MuiButtonBase: {
@@ -240,9 +240,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-primary-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-primary-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-primary-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-primary-contrastText)',
                 backgroundColor: 'var(--mui-palette-primary-main)'
@@ -255,9 +256,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-secondary-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-secondary-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-secondary-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-secondary-contrastText)',
                 backgroundColor: 'var(--mui-palette-secondary-main)'
@@ -270,9 +272,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-error-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-error-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-error-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-error-contrastText)',
                 backgroundColor: 'var(--mui-palette-error-main)'
@@ -285,9 +288,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-warning-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-warning-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-warning-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-warning-contrastText)',
                 backgroundColor: 'var(--mui-palette-warning-main)'
@@ -300,9 +304,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-info-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-info-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-info-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-info-contrastText)',
                 backgroundColor: 'var(--mui-palette-info-main)'
@@ -315,9 +320,10 @@ const button: Theme['components'] = {
               '&:not(.Mui-disabled)': {
                 boxShadow: 'var(--mui-customShadows-success-sm)'
               },
-              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))': {
-                backgroundColor: 'var(--mui-palette-success-dark)'
-              },
+              '&:not(.Mui-disabled):active, &.Mui-focusVisible:not(:has(span.MuiTouchRipple-root))':
+                {
+                  backgroundColor: 'var(--mui-palette-success-dark)'
+                },
               '&.Mui-disabled': {
                 color: 'var(--mui-palette-success-contrastText)',
                 backgroundColor: 'var(--mui-palette-success-main)'
@@ -454,6 +460,6 @@ const button: Theme['components'] = {
       })
     }
   }
-}
+};
 
-export default button
+export default button;
