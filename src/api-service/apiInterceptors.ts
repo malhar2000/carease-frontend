@@ -8,6 +8,7 @@ import axios, {
 import { toast } from "react-hot-toast";
 import { API_URLS } from "@/constants/apiUrls";
 import { getAuthTokens, clearAuthTokens, setAuthTokens } from "@/utils/cookies";
+import { ACCESS_TOKEN } from "@/constants/appConstants";
 
 // Create axios instance
 export const axiosInstance: AxiosInstance = axios.create({
@@ -42,7 +43,10 @@ axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // Only add token if we're on the client side
     if (typeof window !== "undefined") {
-      const { accessToken } = getAuthTokens();
+      let { accessToken } = getAuthTokens();
+      if (!accessToken) {
+        accessToken = localStorage.getItem(ACCESS_TOKEN) || "";
+      }
 
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`;
