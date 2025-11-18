@@ -1,0 +1,812 @@
+{
+	"info": {
+		"_postman_id": "c2fba2c2-6393-4aab-9472-fd9ffd0b437d",
+		"name": "Carease API",
+		"description": "Postman collection for Carease User & Vehicle APIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "22901217",
+		"_collection_link": "https://red-shuttle-255161.postman.co/workspace/Bailo~a473a2ba-70d3-4b7f-a523-e1c95458aff6/collection/22901217-c2fba2c2-6393-4aab-9472-fd9ffd0b437d?action=share&source=collection_link&creator=22901217"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"johndoe1@example.com\",\n  \"password\": \"SuperSecurePass123!\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+						},
+						"url": "http://localhost:8081/api/v1/users/"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/users/{{user_id}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Activate User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users/activation?token={{activation_token}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"users",
+								"activation"
+							],
+							"query": [
+								{
+									"key": "token",
+									"value": "{{activation_token}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"johndoe1@example.com\",\n    \"password\": \"SuperSecurePass123!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/auth/login"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vehicles",
+			"item": [
+				{
+					"name": "Create Vehicle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"make\": \"Toyota\",\n  \"model\": \"Corolla\",\n  \"year\": 2020,\n  \"trim\": \"SE\",\n  \"vin\": \"1HGCM82633A123456\",\n  \"plate\": \"ABC123\",\n  \"region\": \"CA\",\n  \"odometer_km\": 45000,\n  \"fuel_type\": \"gas\",\n  \"transmission\": \"auto\"\n}"
+						},
+						"url": "http://localhost:8081/api/v1/vehicles/"
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": "http://localhost:8081/api/v1/vehicles/"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Vehicle by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": "http://localhost:8081/api/v1/vehicles/{{vehicle_id}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Vehicle",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"make\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"year\": 2021,\n  \"trim\": \"XLE\",\n  \"vin\": \"1HGCM82633A123456\",\n  \"plate\": \"XYZ789\",\n  \"region\": \"TX\",\n  \"odometer_km\": 30000,\n  \"fuel_type\": \"hybrid\",\n  \"transmission\": \"auto\"\n}"
+						},
+						"url": "http://localhost:8081/api/v1/vehicles/38d05f7d-c708-4df3-81f7-abf3cc9a25f8"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Vehicle",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": "http://localhost:8080/vehicles/{{vehicle_id}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "get",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": "http://localhost:8081/api/v1/services/"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "shop",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Super Auto Shop 334\",\n  \"address_line_1\": \"123 Main St\",\n  \"address_line_2\": \"Unit 4B\",\n  \"city\": \"Toronto\",\n  \"region\": \"ON\",\n  \"postal_code\": \"M5J2N8\",\n  \"country_code\": \"CA\",\n  \"latitude\": 43.65107,\n  \"longitude\": -79.347015,\n  \"metadata\": {\n    \"hellow\": \"wor;d\",\n    \"data\": [{\"cool\": \"cool\"},{\"cool\": \"cool\"},{\"cool\": \"cool\"}]\n  },\n  \"services\": [\n    {\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"base_price_cents\": 6000,\n      \"currency\": \"CAD\",\n      \"estimated_minutes\": 60,\n      \"notes\": \"Standard oil and filter change\"\n    },\n    {\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"base_price_cents\": 4000,\n      \"currency\": \"CAD\",\n      \"estimated_minutes\": 45,\n      \"notes\": \"Tire rotation and balancing\"\n    },\n    {\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"base_price_cents\": 5000,\n      \"currency\": \"CAD\",\n      \"estimated_minutes\": 30,\n      \"notes\": \"Full brake system inspection\"\n    },\n    {\n      \"service_id\": \"acc53745-b545-45ee-979b-e1590620470a\",\n      \"base_price_cents\": 12000,\n      \"currency\": \"CAD\",\n      \"estimated_minutes\": 90,\n      \"notes\": \"Replace car battery with testing\"\n    },\n    {\n      \"service_id\": \"e39d0763-18bc-49b0-b88a-59118947bba0\",\n      \"base_price_cents\": 15000,\n      \"currency\": \"CAD\",\n      \"estimated_minutes\": 120,\n      \"notes\": \"Complete wheel alignment\"\n    }\n  ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/shops"
+					},
+					"response": []
+				},
+				{
+					"name": "getpubshop",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": "http://localhost:8081/api/v1/shops/222e8cea-8c54-406d-867b-4a3c24f67ad0"
+					},
+					"response": []
+				},
+				{
+					"name": "update file",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "",
+									"type": "file",
+									"src": [],
+									"disabled": true
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/1.jpg"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/3.jpg"
+								},
+								{
+									"key": "shop_id",
+									"value": "a7b84ede-4fd4-4f5e-846b-f5b719043367",
+									"type": "text"
+								},
+								{
+									"key": "file_type",
+									"value": "image",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "images",
+									"type": "text"
+								}
+							]
+						},
+						"url": "http://localhost:8081/api/v1/shops/upload"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "shopService",
+			"item": [
+				{
+					"name": "add shop services",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n  \"services\": [\n    {\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"base_price_cents\": 5000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 30,\n      \"notes\": \"Standard oil and filter change\"\n    },\n    {\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"base_price_cents\": 4000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 25,\n      \"notes\": \"Includes tire pressure check\"\n    },\n    {\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"base_price_cents\": 3000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 20,\n      \"notes\": \"Pads and rotors visual inspection\"\n    },\n    {\n      \"service_id\": \"acc53745-b545-45ee-979b-e1590620470a\",\n      \"base_price_cents\": 12000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 45,\n      \"notes\": \"Includes testing and installation\"\n    },\n    {\n      \"service_id\": \"e39d0763-18bc-49b0-b88a-59118947bba0\",\n      \"base_price_cents\": 8000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 40,\n      \"notes\": \"4-wheel alignment\"\n    },\n    {\n      \"service_id\": \"3311d500-e9a8-444e-890f-60956b4fbd5b\",\n      \"base_price_cents\": 2000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 15,\n      \"notes\": \"Basic exterior wash\"\n    },\n    {\n      \"service_id\": \"8730c849-f32d-4edd-802e-c84712d32391\",\n      \"base_price_cents\": 15000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 90,\n      \"notes\": \"Complete interior and exterior detailing\"\n    },\n    {\n      \"service_id\": \"b11e42dd-deef-4120-a268-440842e02424\",\n      \"base_price_cents\": 6000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 35,\n      \"notes\": \"AC inspection and refrigerant recharge\"\n    },\n    {\n      \"service_id\": \"17c8901f-dacc-4346-b666-a3da7b4849ec\",\n      \"base_price_cents\": 7000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 50,\n      \"notes\": \"Full engine diagnostic scan\"\n    },\n    {\n      \"service_id\": \"6531b3c3-4463-4201-a66b-6bfc48b2eb37\",\n      \"base_price_cents\": 25000,\n      \"currency\": \"USD\",\n      \"estimated_minutes\": 180,\n      \"notes\": \"Transmission repair and service\"\n    }\n  ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/shopservices"
+					},
+					"response": []
+				},
+				{
+					"name": "getShopServices",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": "http://localhost:8081/shopservices/52c7bfed-1acb-4473-86f1-45f21aa7757b"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "shop user",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n  \"role_id\": \"7dec7183-2b1f-4a54-91bc-c9fd1721fb1c\",\n  \"user\": {\n    \"email\": \"janedoe@example.com\",\n    \"password\": \"SecurePass123!\",\n    \"first_name\": \"Jane\",\n    \"last_name\": \"Doe\"\n  }\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/shop-users"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user request",
+			"item": [
+				{
+					"name": "send request with items",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"request\": {\n    \"vehicle_id\": \"05554ee0-05ee-4925-b629-2d57ee73a322\",\n    \"status\": \"open\",\n    \"latitude\": 37.7749,\n    \"longitude\": -122.4194,\n    \"address\": \"123 Market St\",\n    \"city\": \"San Francisco\",\n    \"region\": \"CA\",\n    \"postal_code\": \"94103\",\n    \"country_code\": \"US\",\n    \"preferred_start\": \"2025-09-15T09:00:00Z\",\n    \"preferred_end\": \"2025-09-15T18:00:00Z\",\n    \"notes\": \"Customer prefers morning slot\",\n    \"budget_cents\": 500000,\n    \"currency\": \"USD\"\n  },\n  \"items\": [\n    {\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"detail\": \"Brake inspection\",\n      \"quantity\": 1\n    },\n    {\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"detail\": \"Oil change\",\n      \"quantity\": 1\n    },\n    {\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"detail\": \"Battery replacement\",\n      \"quantity\": 2\n    },\n    {\n      \"service_id\": \"acc53745-b545-45ee-979b-e1590620470a\",\n      \"detail\": \"Tire rotation\",\n      \"quantity\": 4\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/user-service-requests/with-items"
+					},
+					"response": []
+				},
+				{
+					"name": "get request",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"9990726d-70e0-4689-8ab6-b0bf3a46354a\",\n    \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 15000,\n    \"tax_cents\": 750,\n    \"total_cents\": 15750,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes oil change, filter, and inspection.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"3dfef619-683c-4004-888d-eba8345a9dcb\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Engine oil replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"9ae19165-71c4-4c6b-a90c-b2e5bf97feb3\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Air filter replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 4000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"5776f35d-987a-49c9-a02b-f6abbaa2fb46\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"General inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 5000,\n      \"revised\": false\n    }\n  ]\n}\n"
+						},
+						"url": "http://localhost:8081/api/v1/user-service-requests/by-user"
+					},
+					"response": []
+				},
+				{
+					"name": "get by shop",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"9990726d-70e0-4689-8ab6-b0bf3a46354a\",\n    \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 15000,\n    \"tax_cents\": 750,\n    \"total_cents\": 15750,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes oil change, filter, and inspection.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"3dfef619-683c-4004-888d-eba8345a9dcb\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Engine oil replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"9ae19165-71c4-4c6b-a90c-b2e5bf97feb3\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Air filter replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 4000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"5776f35d-987a-49c9-a02b-f6abbaa2fb46\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"General inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 5000,\n      \"revised\": false\n    }\n  ]\n}\n"
+						},
+						"url": "http://localhost:8081/api/v1/user-service-requests/by-user"
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"9990726d-70e0-4689-8ab6-b0bf3a46354a\",\n    \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 15000,\n    \"tax_cents\": 750,\n    \"total_cents\": 15750,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes oil change, filter, and inspection.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"3dfef619-683c-4004-888d-eba8345a9dcb\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Engine oil replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"9ae19165-71c4-4c6b-a90c-b2e5bf97feb3\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Air filter replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 4000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"5776f35d-987a-49c9-a02b-f6abbaa2fb46\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"General inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 5000,\n      \"revised\": false\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/v1/user-service-requests/ee4fd92b-d17f-47ea-a946-65a7369b2482?details=1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"user-service-requests",
+								"ee4fd92b-d17f-47ea-a946-65a7369b2482"
+							],
+							"query": [
+								{
+									"key": "details",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "file upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "request_id",
+									"value": "d8d8cdf1-c42a-4b96-95bf-8b57ba1f462c",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "images",
+									"type": "text"
+								},
+								{
+									"key": "file_type",
+									"value": "image",
+									"type": "text"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/1.jpg"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/3.jpg"
+								}
+							]
+						},
+						"url": "http://localhost:8081/api/v1/user-service-requests/upload"
+					},
+					"response": []
+				},
+				{
+					"name": "delete file",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "request_id",
+									"value": "d8d8cdf1-c42a-4b96-95bf-8b57ba1f462c",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "images",
+									"type": "text"
+								},
+								{
+									"key": "file_type",
+									"value": "image",
+									"type": "text"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/1.jpg"
+								},
+								{
+									"key": "files",
+									"type": "file",
+									"src": "/home/malhar/Downloads/3.jpg"
+								}
+							]
+						},
+						"url": "http://localhost:8081/api/v1/user-service-requests/upload/fdda0f1e-df5a-43d2-be8e-8a3c0656327d"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "shop quotation",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"d8d8cdf1-c42a-4b96-95bf-8b57ba1f462c\",\n    \"shop_id\": \"88564e7f-d5a0-49fc-bab3-308de9b611f8\",\n    \"shop_user_service_request_id\": \"0c1ceec5-879f-47b5-bda1-5b007120b221\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 34500,\n    \"tax_cents\": 1725,\n    \"total_cents\": 36225,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes requested services and an extra shop-added service.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"58b22808-2589-404b-a1b9-c6fdbf0a483f\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Brake inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 7000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"1c3defaa-87f3-490a-89da-bce62c1edf0a\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Oil change\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"30c4922f-bee0-4525-90e3-1e58a922cef8\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"Battery replacement\",\n      \"quantity\": 2,\n      \"unit_price_cents\": 10000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"32803c5a-a4a2-4508-ad3d-a98fdc3af56f\",\n      \"service_id\": \"acc53745-b545-45ee-979b-e1590620470a\",\n      \"description\": \"Tire rotation\",\n      \"quantity\": 4,\n      \"unit_price_cents\": 8000,\n      \"revised\": false\n    },\n    {\n      \"service_id\": \"6531b3c3-4463-4201-a66b-6bfc48b2eb37\",\n      \"description\": \"Extra service (shop-added)\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 1500,\n      \"revised\": false,\n      \"is_suggested\": true\n    },\n    {\n      \"service_id\": \"6531b3c3-4463-4201-a66b-6bfc48b2eb37\",\n      \"description\": \"Extra service (shop-added)\",\n      \"quantity\": 2,\n      \"unit_price_cents\": 200,\n      \"revised\": false,\n      \"is_suggested\": true\n    }\n  ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/shop-quotations/with-items"
+					},
+					"response": []
+				},
+				{
+					"name": "accepot quotation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": "http://localhost:8081/shop-quotations/accept/b46a7519-d576-404c-931f-7e130e1c58f8"
+					},
+					"response": []
+				},
+				{
+					"name": "get",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"johndoe@example.com\",\n    \"password\": \"SuperSecurePass123!\"\n}"
+						},
+						"url": "http://localhost:8081/api/v1/shop-quotations/for-user/e9303c4a-18d9-47aa-8ec5-8069e489ff9c"
+					},
+					"response": []
+				},
+				{
+					"name": "get for shop",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/shop-quotations/078930e3-36a4-4320-883b-9cf94a463fc3"
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tax_rate\": 0.05,\n  \"tax_rate2\": 0.13,\n  \"message_to_customer\": \"Updated quotation with adjusted prices\",\n  \"items\": [\n    {\n      \"quotation_item_id\": \"0d7b7b1f-2957-49be-b927-40599a075dc9\",\n      \"description\": \"Brake inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 7000,\n      \"revised\": false\n    },\n    {\n      \"quotation_item_id\": \"ffc04d1e-1027-4018-b26d-1eec1780bd8e\",\n      \"description\": \"Oil change\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"quotation_item_id\": \"8663e744-af88-4a35-94d6-de7ecbe89f3c\",\n      \"description\": \"Battery Replacement (discount applied)\",\n      \"quantity\": 2,\n      \"unit_price_cents\": 9500,\n      \"revised\": true\n    },\n    {\n      \"quotation_item_id\": \"856df777-ebaa-48c2-8f1d-a481558358b4\",\n      \"description\": \"Tire rotation\",\n      \"quantity\": 4,\n      \"unit_price_cents\": 8000,\n      \"revised\": false\n    },\n    {\n      \"description\": \"Updated AC Service description\",\n      \"quantity\": 2,\n      \"unit_price_cents\": 6000,\n      \"revised\": true\n    }\n  ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/shop-quotations/d7522137-8783-4d6d-995c-f9494c67d50d"
+					},
+					"response": []
+				},
+				{
+					"name": "quotation item accept suggested",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"rejected\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/shop-quotations/suggested/a5e4ec58-fe41-4152-b01b-5bb1656b1c73"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "shop user request",
+			"item": [
+				{
+					"name": "get shop requewst",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"9990726d-70e0-4689-8ab6-b0bf3a46354a\",\n    \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 15000,\n    \"tax_cents\": 750,\n    \"total_cents\": 15750,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes oil change, filter, and inspection.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"3dfef619-683c-4004-888d-eba8345a9dcb\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Engine oil replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"9ae19165-71c4-4c6b-a90c-b2e5bf97feb3\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Air filter replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 4000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"5776f35d-987a-49c9-a02b-f6abbaa2fb46\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"General inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 5000,\n      \"revised\": false\n    }\n  ]\n}\n"
+						},
+						"url": "http://localhost:8081/api/v1/shop-user-service-requests/by-shop/88564e7f-d5a0-49fc-bab3-308de9b611f8"
+					},
+					"response": []
+				},
+				{
+					"name": "get by id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quotation\": {\n    \"request_id\": \"9990726d-70e0-4689-8ab6-b0bf3a46354a\",\n    \"shop_id\": \"52c7bfed-1acb-4473-86f1-45f21aa7757b\",\n    \"status\": \"sent\",\n    \"subtotal_cents\": 15000,\n    \"tax_cents\": 750,\n    \"total_cents\": 15750,\n    \"currency\": \"USD\",\n    \"valid_until\": \"2025-10-01T23:59:59Z\",\n    \"estimated_minutes\": 180,\n    \"message_to_customer\": \"Quotation includes oil change, filter, and inspection.\",\n    \"tags\": \"maintenance,service\",\n    \"created_by\": \"3c04cf43-6573-4e2d-9f1f-0dbbfb0b894a\",\n    \"revised\": false\n  },\n  \"items\": [\n    {\n      \"request_item_id\": \"3dfef619-683c-4004-888d-eba8345a9dcb\",\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"description\": \"Engine oil replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 6000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"9ae19165-71c4-4c6b-a90c-b2e5bf97feb3\",\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"description\": \"Air filter replacement\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 4000,\n      \"revised\": false\n    },\n    {\n      \"request_item_id\": \"5776f35d-987a-49c9-a02b-f6abbaa2fb46\",\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"description\": \"General inspection\",\n      \"quantity\": 1,\n      \"unit_price_cents\": 5000,\n      \"revised\": false\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/v1/shop-user-service-requests/f85a0edd-ff57-441a-941b-fc341091b47c?details=1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"shop-user-service-requests",
+								"f85a0edd-ff57-441a-941b-fc341091b47c"
+							],
+							"query": [
+								{
+									"key": "details",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "notiofication",
+			"item": [
+				{
+					"name": "get",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"request\": {\n    \"vehicle_id\": \"05554ee0-05ee-4925-b629-2d57ee73a322\",\n    \"status\": \"open\",\n    \"latitude\": 37.7749,\n    \"longitude\": -122.4194,\n    \"address\": \"123 Market St\",\n    \"city\": \"San Francisco\",\n    \"region\": \"CA\",\n    \"postal_code\": \"94103\",\n    \"country_code\": \"US\",\n    \"preferred_start\": \"2025-09-15T09:00:00Z\",\n    \"preferred_end\": \"2025-09-15T18:00:00Z\",\n    \"notes\": \"Customer prefers morning slot\",\n    \"budget_cents\": 500000,\n    \"currency\": \"USD\"\n  },\n  \"items\": [\n    {\n      \"service_id\": \"c41dd5bc-5571-46b3-a38e-640c208434a3\",\n      \"detail\": \"Brake inspection\",\n      \"quantity\": 1\n    },\n    {\n      \"service_id\": \"db62265a-9728-4704-8a39-0a406636301f\",\n      \"detail\": \"Oil change\",\n      \"quantity\": 1\n    },\n    {\n      \"service_id\": \"e9c6d806-26af-4124-8685-84181c3d88d9\",\n      \"detail\": \"Battery replacement\",\n      \"quantity\": 2\n    },\n    {\n      \"service_id\": \"acc53745-b545-45ee-979b-e1590620470a\",\n      \"detail\": \"Tire rotation\",\n      \"quantity\": 4\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/v1/notifications?recipient_type=shop",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"notifications"
+							],
+							"query": [
+								{
+									"key": "recipient_type",
+									"value": "shop"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8081/services?type=",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"services"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": {
+			"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTk1Nzc1NDEsImlhdCI6MTc1OTI3NzU0MSwicm9sZXMiOiJ1c2VyIiwic2NvcGUiOiJhY2Nlc3MiLCJzdWIiOiI2MDBiZTYzOC1lZGNjLTQ2MDUtYmI4My02MTZhMmU2YTczYzYiLCJ1c2VybmFtZSI6ImpvaG5kb2UxQGV4YW1wbGUuY29tIn0.Obdm853e7TPw9TAcgV762PPj5r2rLP8hojUENnoDbgo"
+		}
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "jwt_token",
+			"value": ""
+		},
+		{
+			"key": "user_id",
+			"value": ""
+		},
+		{
+			"key": "vehicle_id",
+			"value": ""
+		},
+		{
+			"key": "activation_token",
+			"value": ""
+		}
+	]
+}

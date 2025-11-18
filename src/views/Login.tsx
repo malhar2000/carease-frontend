@@ -16,6 +16,7 @@ import Checkbox from '@mui/material/Checkbox'
 import Button from '@mui/material/Button'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Divider from '@mui/material/Divider'
+import Alert from '@mui/material/Alert'
 
 // Third-party Imports
 import classnames from 'classnames'
@@ -34,6 +35,10 @@ import themeConfig from '@configs/themeConfig'
 // Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'
+
+// API Imports
+import { authAPI } from '@/utils/api'
+import { storeAuthTokens, storeUserData } from '@/utils/cookies'
 
 // Styled Custom Components
 const LoginIllustration = styled('img')(({ theme }) => ({
@@ -62,6 +67,11 @@ const MaskImg = styled('img')({
 const LoginV2 = ({ mode }: { mode: SystemMode }) => {
   // States
   const [isPasswordShown, setIsPasswordShown] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [rememberMe, setRememberMe] = useState(false)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   // Vars
   const darkImg = '/images/pages/auth-mask-dark.png'
@@ -87,6 +97,79 @@ const LoginV2 = ({ mode }: { mode: SystemMode }) => {
   )
 
   const handleClickShowPassword = () => setIsPasswordShown(show => !show)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+
+    try {
+      const response = await authAPI.login(email, password)
+      
+      console.log('Login response:', response)
+      
+      if (response.error || !response.data) {
+        setError(response.message || 'Login failed')
+      } else {
+        console.log('Login data:', response.data)
+        
+        // Extract tokens from response
+        const accessToken = response.data.access_token
+        const refreshToken = response.data.refresh_token
+        
+        // Decode JWT to get user info
+        let userInfo = null
+        if (accessToken) {
+          try {
+            const payload = JSON.parse(atob(accessToken.split('.')[1]))
+            userInfo = {
+              id: payload.sub,
+              email: payload.username,
+              roles: payload.roles,
+              // Add any other fields from token
+            }
+            console.log('Decoded user from token:', userInfo)
+          } catch (e) {
+            console.error('Failed to decode token:', e)
+          }
+        }
+        
+        console.log('Extracted tokens:', { accessToken, refreshToken, userInfo })
+        
+        if (!accessToken) {
+          setError('Invalid response from server - no access token')
+          console.error('Missing access token')
+          return
+        }
+        
+        // Store tokens securely
+        console.log('Storing tokens...')
+        storeAuthTokens(accessToken, refreshToken || accessToken)
+        
+        // Store user data
+        if (userInfo) {
+          console.log('Storing user data...')
+          storeUserData(userInfo)
+        }
+        
+        // Verify storage
+        console.log('Stored in localStorage:', {
+          access: localStorage.getItem('access_token'),
+          refresh: localStorage.getItem('refresh_token'),
+          user: localStorage.getItem('user')
+        })
+        
+        // Redirect to home
+        console.log('Redirecting to home...')
+        router.push('/home')
+      }
+    } catch (err) {
+      console.error('Login error:', err)
+      setError('An unexpected error occurred')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className='flex bs-full justify-center'>
@@ -116,22 +199,33 @@ const LoginV2 = ({ mode }: { mode: SystemMode }) => {
             <Typography variant='h4'>{`Welcome to ${themeConfig.templateName}! 👋🏻`}</Typography>
             <Typography>Please sign-in to your account and start the adventure</Typography>
           </div>
-          <form
-            noValidate
-            autoComplete='off'
-            onSubmit={e => {
-              e.preventDefault()
-              router.push('/')
-            }}
-            className='flex flex-col gap-5'
-          >
-            <CustomTextField autoFocus fullWidth label='Email or Username' placeholder='Enter your email or username' />
+
+          {error && (
+            <Alert severity='error' onClose={() => setError('')}>
+              {error}
+            </Alert>
+          )}
+
+          <form noValidate autoComplete='off' onSubmit={handleSubmit} className='flex flex-col gap-5'>
+            <CustomTextField
+              autoFocus
+              fullWidth
+              label='Email'
+              placeholder='Enter your email'
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              type='email'
+              required
+            />
             <CustomTextField
               fullWidth
               label='Password'
               placeholder='············'
               id='outlined-adornment-password'
               type={isPasswordShown ? 'text' : 'password'}
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
               slotProps={{
                 input: {
                   endAdornment: (
@@ -145,34 +239,22 @@ const LoginV2 = ({ mode }: { mode: SystemMode }) => {
               }}
             />
             <div className='flex justify-between items-center gap-x-3 gap-y-1 flex-wrap'>
-              <FormControlLabel control={<Checkbox />} label='Remember me' />
-              <Typography className='text-end' color='primary.main' component={Link}>
+              <FormControlLabel
+                control={<Checkbox checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} />}
+                label='Remember me'
+              />
+              <Typography className='text-end' color='primary.main' component={Link} href='/forgot-password'>
                 Forgot password?
               </Typography>
             </div>
-            <Button fullWidth variant='contained' type='submit'>
-              Login
+            <Button fullWidth variant='contained' type='submit' disabled={loading}>
+              {loading ? 'Logging in...' : 'Login'}
             </Button>
             <div className='flex justify-center items-center flex-wrap gap-2'>
               <Typography>New on our platform?</Typography>
-              <Typography component={Link} color='primary.main'>
+              <Typography component={Link} href='/register' color='primary.main'>
                 Create an account
               </Typography>
-            </div>
-            <Divider className='gap-2 text-textPrimary'>or</Divider>
-            <div className='flex justify-center items-center gap-1.5'>
-              <IconButton className='text-facebook' size='small'>
-                <i className='tabler-brand-facebook-filled' />
-              </IconButton>
-              <IconButton className='text-twitter' size='small'>
-                <i className='tabler-brand-twitter-filled' />
-              </IconButton>
-              <IconButton className='text-textPrimary' size='small'>
-                <i className='tabler-brand-github-filled' />
-              </IconButton>
-              <IconButton className='text-error' size='small'>
-                <i className='tabler-brand-google-filled' />
-              </IconButton>
             </div>
           </form>
         </div>
