@@ -17,27 +17,38 @@ const verticalMenuData = (): VerticalMenuDataType[] => {
 
   // Add shop management for shop owners
   if (isShopOwner) {
-    menuItems.push({
-      label: 'My Shop',
-      icon: 'tabler-building-store',
-      children: [
-        {
-          label: 'Shop Dashboard',
-          href: '/my-shop',
-          icon: 'tabler-dashboard'
-        },
-        {
-          label: 'Services',
-          href: '/my-shop/services',
-          icon: 'tabler-tools'
-        },
-        {
-          label: 'Employees',
-          href: '/my-shop/employees',
-          icon: 'tabler-users'
-        }
-      ]
-    })
+    const hasShop = user?.shop_id
+    
+    if (hasShop) {
+      menuItems.push({
+        label: 'My Shop',
+        icon: 'tabler-building-store',
+        children: [
+          {
+            label: 'Shop Dashboard',
+            href: '/my-shop',
+            icon: 'tabler-dashboard'
+          },
+          {
+            label: 'Services',
+            href: '/my-shop/services',
+            icon: 'tabler-tools'
+          },
+          {
+            label: 'Employees',
+            href: '/my-shop/employees',
+            icon: 'tabler-users'
+          }
+        ]
+      })
+    } else {
+      // If shop owner doesn't have a shop yet, show create shop option
+      menuItems.push({
+        label: 'Create Shop',
+        href: '/shops/create',
+        icon: 'tabler-building-store'
+      })
+    }
   }
 
   // Add vehicle management for regular users

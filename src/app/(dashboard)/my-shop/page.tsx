@@ -115,7 +115,7 @@ const MyShop = () => {
             </Typography>
             <Button
               component={Link}
-              href='/shop/create'
+              href='/shops/create'
               variant='contained'
               startIcon={<i className='tabler-plus' />}
             >

@@ -98,6 +98,35 @@ export interface Shop {
   updated_at?: string
 }
 
+export interface ShopServiceDto {
+  service_id: string
+  base_price_cents: number
+  currency: string
+  estimated_minutes: number
+  notes?: string
+}
+
+export interface CreateShopData {
+  name: string
+  address_line_1: string
+  address_line_2?: string
+  city: string
+  region: string
+  postal_code: string
+  country_code: string
+  latitude?: number
+  longitude?: number
+  business_type?: string
+  place_id?: string
+  metadata?: {
+    phone_number?: string
+    email?: string
+    description?: string
+    [key: string]: any
+  }
+  services?: ShopServiceDto[]
+}
+
 // User Service Request Types
 export interface UserServiceRequest {
   id: string

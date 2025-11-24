@@ -40,8 +40,8 @@ export const SERVICE_URLS = {
 
 // Shop URLs
 export const SHOP_URLS = {
-  LIST: '/shops',
-  CREATE: '/shops',
+  LIST: '/shops/',
+  CREATE: '/shops/',
   GET_BY_ID: (id: string) => `/shops/${id}`,
   UPDATE: (id: string) => `/shops/${id}`,
   DELETE: (id: string) => `/shops/${id}`,
